@@ -40,6 +40,17 @@ description: Profile Blood 0.0.26 workloads and port CPU-bound hotspots from dyn
 - **Cumulative counters:** `std.perf.heap_allocs()`, `heap_bytes()`, and `buffer_copies()` are monotonic per-thread counters; always measure deltas.
 - **Pre-alpha:** Blood is pre-alpha with no backward compatibility before 1.0; crypto and TLS are unaudited.
 
-## Reference
+## References
 
-Full workflow, reference guides (`blood-optimization.md`, `porting-to-blood.md`, `verification-and-auditing.md`), and the zero-dependency `interleave_bench.py` harness: [ChargingTrex/fast-anything-blood](https://github.com/ChargingTrex/fast-anything-blood). Inspired by [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything).
+### Full Skill Files & Harness
+
+- [SKILL.md](https://github.com/ChargingTrex/fast-anything-blood/blob/main/skills/fast-anything-blood/SKILL.md) — Core 6-step workflow, mode router, and non-negotiable rules.
+- [references/blood-optimization.md](https://github.com/ChargingTrex/fast-anything-blood/blob/main/skills/fast-anything-blood/references/blood-optimization.md) — Mode A profiling, clone elimination, SIMD/SoA, parallelism, build flags, and `@budget`.
+- [references/porting-to-blood.md](https://github.com/ChargingTrex/fast-anything-blood/blob/main/skills/fast-anything-blood/references/porting-to-blood.md) — Mode B `cdylib` and `wasm32` ports, `@export` ABI rules, trap firewall, and reversible Python/Node bridges.
+- [references/verification-and-auditing.md](https://github.com/ChargingTrex/fast-anything-blood/blob/main/skills/fast-anything-blood/references/verification-and-auditing.md) — 3-tier parity checks, held-out replay, `pkg/verify`, interleaved CI, and every-run caps.
+- [scripts/interleave_bench.py](https://github.com/ChargingTrex/fast-anything-blood/blob/main/skills/fast-anything-blood/scripts/interleave_bench.py) — Zero-dependency Python 3 AB/BA interleaved benchmark harness.
+
+### Upstream References
+
+- [anomalyco/blood](https://github.com/anomalyco/blood) — Canonical Blood compiler and standard library (tested against `0.0.26`).
+- [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) — Original Rust-targeted Fast Anything workflow that inspired this Blood adaptation.
